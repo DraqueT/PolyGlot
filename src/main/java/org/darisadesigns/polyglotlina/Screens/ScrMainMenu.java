@@ -462,6 +462,10 @@ public final class ScrMainMenu extends PFrame {
     }
 
     public void setFile(String fileName) {
+        // If Parts of Speech window is open, set selection to topmost one to prevent previous data from carrying over
+        if (curWindow instanceof ScrTypes scrTypes) {
+            scrTypes.setSelection0();
+        }
         core = PolyGlot.getPolyGlot().getNewCore();
 
         try {
