@@ -726,6 +726,10 @@ public final class ScrLexicon extends PFrame {
         
         saveValuesTo(getCurrentWord());
 
+        // Make the selection the first one here to trigger lstLexiconValueChanged
+        // Otherwise not-topmost word gets overwritten by pre-existing data during filter operations
+        lstLexicon.setSelectedIndex(0);
+
         if (isFilterBlank()) {
             populateLexicon();
             lstLexicon.setSelectedIndex(0);
@@ -1077,6 +1081,9 @@ public final class ScrLexicon extends PFrame {
         txtProcSrc.setDisable(chkFindBad.isSelected());
         cmbTypeSrc.setDisable(chkFindBad.isSelected());
         cmbRootSrc.setDisable(chkFindBad.isSelected());
+        
+        // Select the topmost one before and after filtering to prevent overwrite bug
+        lstLexicon.setSelectedIndex(0);
 
         if (chkFindBad.isSelected()) {
             populateLexicon(core.getWordCollection().toDisplayList(
@@ -1084,6 +1091,7 @@ public final class ScrLexicon extends PFrame {
         } else {
             populateLexicon();
         }
+        lstLexicon.setSelectedIndex(0);
     }
 
     @Override
